@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare Hospital</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+    }
+    
+    /* Blue Navigation Bar */
+    .top-nav {
+      background: linear-gradient(135deg, #1a75bc 0%, #0a4299 100%);
+      color: white;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+    
+    /* Yellow Vision Bar */
+    .vision-bar {
+      background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+      color: #333;
+      padding: 10px 0;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    /* Main Navigation */
+    .main-nav {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px 0;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    /* Small Doctor Cards */
+    .small-doctor-section {
+      padding: 40px 0;
+    }
+    .small-doctor-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      height: 100%;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .small-doctor-card:hover {
+      transform: translateY(-5px);
+    }
+    .small-doctor-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      border: 4px solid #0d6efd;
+    }
+    .small-doctor-name {
+      color: #2c3e50;
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-size: 1.2rem;
+    }
+    .small-doctor-specialization {
+      background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .small-doctor-experience {
+      color: #28a745;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .small-doctor-hospitals {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-bottom: 15px;
+    }
+    .btn-small-appointment {
+      background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    .btn-small-appointment:hover {
+      background: linear-gradient(135deg, #0a58ca 0%, #083c86 100%);
+      transform: translateY(-2px);
+    }
+    
+    /* Appointment Form */
+    .appointment-form {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 30px;
+    }
+    
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      padding: 40px 0 20px;
+    }
+    
+    .social-links a {
+      color: white;
+      font-size: 20px;
+      margin-right: 15px;
+      transition: color 0.3s;
+    }
+    
+    .social-links a:hover {
+      color: #4CAF50;
+    }
+    
+    /* Confirmation Message Styles */
+    .confirmation-message {
+      display: none;
+      background: #d4edda;
+      color: #155724;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      border-left: 5px solid #28a745;
+    }
+    
+    .email-notification {
+      background: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      border: 1px dashed #28a745;
+    }
+    
+    .email-header {
+      border-bottom: 1px solid #dee2e6;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .loading-bar {
+      height: 4px;
+      background: #28a745;
+      width: 0%;
+      transition: width 3s ease-in-out;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Blue Top Navigation -->
+  <div class="top-nav">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <span><i class="fas fa-phone-alt me-2"></i>Emergency Line: +91-9777925203</span>
+        </div>
+        <div class="col-md-6 text-end">
+          <a href="/login" class="text-white text-decoration-none me-3"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+          <a href="/signup" class="text-white text-decoration-none me-3"><i class="fas fa-user-plus me-1"></i>Signup</a>
+          <a href="#contact" class="text-white text-decoration-none me-3"><i class="fas fa-envelope me-1"></i>Contact</a>
+          <a href="#about" class="text-white text-decoration-none"><i class="fas fa-info-circle me-1"></i>About Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yellow Vision Bar -->
+  <div class="vision-bar">
+    <div class="container">
+      <i class="fas fa-bullseye me-2"></i>Our Vision: To provide accessible, high-quality healthcare to everyone through technology and compassion
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="main-nav navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="fas fa-hospital me-2 text-primary"></i>MediCare Hospital
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctors">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#appointment">Appointment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="display-4 fw-bold mb-4">Your Health is Our Priority</h1>
+      <p class="lead mb-4">Experience world-class healthcare with compassion and cutting-edge technology</p>
+      <a href="#appointment" class="btn btn-primary btn-lg px-5 py-3">Book an Appointment</a>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container my-5">
+    
+    <!-- Small Doctor Cards Section -->
+    <section class="small-doctor-section" id="doctors">
+      <div class="row">
+        <div class="col-12 text-center mb-5">
+          <h2 class="display-5 fw-bold">Our Expert Doctors</h2>
+          <p class="lead">Meet our team of highly qualified healthcare professionals</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Doctor 1 - Dr. Puneet -->
+        <div class="col-md-3 mb-4">
+          <div class="small-doctor-card">
+            <img src="doctor3.jpeg" 
+                 alt="Dr. Puneet" class="small-doctor-image">
+            <h4 class="small-doctor-name">Dr. Puneet</h4>
+            <span class="small-doctor-specialization">Naali Expert</span>
+            <p class="small-doctor-experience">⭐ 12+ Years Experience</p>
+            <p class="small-doctor-hospitals">
+              <i class="fas fa-hospital me-1 text-primary"></i>
+              QRG, Metro, ABCD Hospitals
+            </p>
+            <button class="btn-small-appointment">
+              <i class="fas fa-calendar-check me-1"></i>Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Doctor 2 - Dr. Sherpal -->
+        <div class="col-md-3 mb-4">
+          <div class="small-doctor-card">
+            <img src="doctor4.jpeg" 
+                 alt="Dr. Sherpal" class="small-doctor-image">
+            <h4 class="small-doctor-name">Dr. Sherpal</h4>
+            <span class="small-doctor-specialization">Acting Expert</span>
+            <p class="small-doctor-experience">⭐ 15+ Years Experience</p>
+            <p class="small-doctor-hospitals">
+              <i class="fas fa-hospital me-1 text-primary"></i>
+              QRG, Metro, ABCD Hospitals
+            </p>
+            <button class="btn-small-appointment">
+              <i class="fas fa-calendar-check me-1"></i>Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Doctor 3 - Dr. Haathi -->
+        <div class="col-md-3 mb-4">
+          <div class="small-doctor-card">
+            <img src="doctor1.jpeg" 
+                 alt="Dr. Haathi" class="small-doctor-image">
+            <h4 class="small-doctor-name">Dr. Haathi</h4>
+            <span class="small-doctor-specialization">Heart Specialist</span>
+            <p class="small-doctor-experience">⭐ 20+ Years Experience</p>
+            <p class="small-doctor-hospitals">
+              <i class="fas fa-hospital me-1 text-primary"></i>
+              QRG, Metro, ABCD Hospitals
+            </p>
+            <button class="btn-small-appointment">
+              <i class="fas fa-calendar-check me-1"></i>Book Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Doctor 4 - Dr. Arvind -->
+        <div class="col-md-3 mb-4">
+          <div class="small-doctor-card">
+            <img src="doctor2.jpeg" 
+                 alt="Dr. Arvind" class="small-doctor-image">
+            <h4 class="small-doctor-name">Dr. Arvind</h4>
+            <span class="small-doctor-specialization">Timepass Expert</span>
+            <p class="small-doctor-experience">⭐ 10+ Years Experience</p>
+            <p class="small-doctor-hospitals">
+              <i class="fas fa-hospital me-1 text-primary"></i>
+              QRG, Metro, ABCD Hospitals
+            </p>
+            <button class="btn-small-appointment">
+              <i class="fas fa-calendar-check me-1"></i>Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Form -->
+    <section id="appointment" class="my-5">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="appointment-form">
+            <h3 class="text-center mb-4">Book Your Appointment</h3>
+            <form id="appointmentForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" placeholder="Enter your name" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" placeholder="Enter your phone number" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Preferred Date</label>
+                  <input type="date" class="form-control" required>
+                </div>
+              </div>
+              <!-- Added Doctor Selection field -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Select Doctor</label>
+                  <select class="form-control" required>
+                    <option value="">-- Select a Doctor --</option>
+                    <option value="Dr. Puneet">Dr. Puneet - Naali Expert</option>
+                    <option value="Dr. Sherpal">Dr. Sherpal - Acting Expert</option>
+                    <option value="Dr. Haathi">Dr. Haathi - Heart Specialist</option>
+                    <option value="Dr. Arvind">Dr. Arvind - Timepass Expert</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Inquiry Type</label>
+                  <select class="form-control" required>
+                    <option value="">-- Select Inquiry Type --</option>
+                    <option>General Inquiry</option>
+                    <option>Doctor Appointment</option>
+                    <option>Emergency Care</option>
+                    <option>Billing Question</option>
+                    <option>Insurance Inquiry</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Message (Optional)</label>
+                <textarea class="form-control" rows="3" placeholder="Any specific requirements"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 py-3">SUBMIT APPOINTMENT REQUEST</button>
+            </form>
+            
+            <!-- Confirmation Message -->
+            <div class="confirmation-message" id="confirmationMessage">
+              <h4><i class="fas fa-check-circle text-success me-2"></i> Appointment Request Submitted Successfully!</h4>
+              <p class="mb-2">Thank you for booking with us. We've sent a confirmation email to: <strong id="userEmail"></strong></p>
+              <p>Please check your inbox (and spam folder) for confirmation details.</p>
+              
+              <div class="email-notification">
+                <div class="email-header">
+                  <h5><i class="fas fa-envelope me-2"></i> Email Sent</h5>
+                </div>
+                <p class="mb-1"><strong>Subject:</strong> Your MediCare Hospital Appointment Confirmation</p>
+                <p class="mb-1"><strong>To:</strong> <span id="confirmEmail"></span></p>
+                <p class="mb-0"><strong>Status:</strong> <span id="emailStatus">Sending...</span></p>
+                <div class="loading-bar" id="loadingBar"></div>
+              </div>
+              
+              <div class="mt-3">
+                <button class="btn btn-outline-secondary me-2" id="editButton">
+                  <i class="fas fa-edit me-1"></i>Edit Request
+                </button>
+                <button class="btn btn-success" id="newAppointmentButton">
+                  <i class="fas fa-plus me-1"></i>New Appointment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>MediCare Hospital</h5>
+          <p>Providing quality healthcare services with compassion and excellence since 2005.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-decoration-none text-light">Home</a></li>
+            <li><a href="#services" class="text-decoration-none text-light">Services</a></li>
+            <li><a href="#doctors" class="text-decoration-none text-light">Doctors</a></li>
+            <li><a href="#appointment" class="text-decoration-none text-light">Appointment</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Contact Info</h5>
+          <ul class="list-unstyled">
+            <li><i class="fas fa-map-marker-alt me-2"></i> 123 Healthcare St, Medical District</li>
+            <li><i class="fas fa-phone me-2"></i> +91-9777925203</li>
+            <li><i class="fas fa-envelope me-2"></i> info@medicare-hospital.com</li>
+            <li><i class="fas fa-clock me-2"></i> Mon-Sat: 8:00 AM - 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="bg-light">
+      <div class="text-center py-3">
+        <p class="mb-0">&copy; 2025 MediCare Hospital. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('appointmentForm');
+      const confirmationMessage = document.getElementById('confirmationMessage');
+      const userEmailSpan = document.getElementById('userEmail');
+      const confirmEmailSpan = document.getElementById('confirmEmail');
+      const emailStatus = document.getElementById('emailStatus');
+      const loadingBar = document.getElementById('loadingBar');
+      const editButton = document.getElementById('editButton');
+      const newAppointmentButton = document.getElementById('newAppointmentButton');
+      
+      // Set minimum date to today
+      const dateInput = document.querySelector('input[type="date"]');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+      
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get the email value
+        const emailInput = document.querySelector('input[type="email"]');
+        const email = emailInput.value;
+        
+        // Update confirmation message with user's email
+        userEmailSpan.textContent = email;
+        confirmEmailSpan.textContent = email;
+        
+        // Hide form and show confirmation
+        form.style.display = 'none';
+        confirmationMessage.style.display = 'block';
+        
+        // Simulate email sending process
+        simulateEmailSending();
+      });
+      
+      function simulateEmailSending() {
+        // Show sending status
+        emailStatus.textContent = 'Sending...';
+        loadingBar.style.width = '30%';
+        
+        // Simulate delay for email sending
+        setTimeout(() => {
+          loadingBar.style.width = '60%';
+          emailStatus.textContent = 'Delivered to mail server';
+          
+          setTimeout(() => {
+            loadingBar.style.width = '100%';
+            emailStatus.innerHTML = '<span class="text-success">Delivered <i class="fas fa-check-circle"></i></span>';
+            
+            // Show success message after completion
+            setTimeout(() => {
+              emailStatus.innerHTML = '<span class="text-success">Email delivered successfully!</span>';
+            }, 1000);
+          }, 1500);
+        }, 1500);
+      }
+      
+      // Edit button functionality
+      editButton.addEventListener('click', function() {
+        confirmationMessage.style.display = 'none';
+        form.style.display = 'block';
+      });
+      
+      // New appointment button functionality
+      newAppointmentButton.addEventListener('click', function() {
+        confirmationMessage.style.display = 'none';
+        form.style.display = 'block';
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
